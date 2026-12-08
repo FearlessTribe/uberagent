@@ -1,0 +1,39 @@
+name = "instantly-close"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+workers_dev = true
+account_id = "1474c48fb17c976ac5f4a3d197323f27"
+
+# Secrets (wrangler secret put …):
+#   CLOSE_API_KEY
+#   INSTANTLY_API_KEY
+#   WEBHOOK_SECRET          (optional; Instantly → Worker header X-Webhook-Secret)
+#   CLOSE_WEBHOOK_SECRET    (optional; Close signature_key hex for /close)
+
+[vars]
+BLOCKLIST_CRON = "on"
+
+# Reply / Open: Datenbank → Kalt
+STATUS_DATENBANK = "stat_PQeQ7PfiJ1ZSY4btTajZREe7fdseKT0lMnqBomqNpC9"
+STATUS_KALT = "stat_HsoJL5Hgtb3o849SZlM1WoEDl87uojWqjjaHLiODQcF"
+
+# Klick (IDs aus Make-Export – ggf. tot; siehe README Verbesserungen)
+STATUS_CLICK_FROM_A = "stat_9GVY16l64g00xYz1Cnjdwx8wyQbGfOy3rzf9TKRqmkN"
+STATUS_CLICK_FROM_B = "stat_9woYTs7qKc2B9BJWkyDUKpWzElMLCXce4g7wYWIciLg"
+STATUS_CLICK_TO = "stat_9woYTs7qKc2B9BJWkyDUKpWzElMLCXce4g7wYWIciLg"
+
+# Instantly-Blocklist → Close sperren
+STATUS_BLOCKLIST_POLL = "stat_l8U8nIc0KIgAGzmNsss46mQnpeO5tyUqUEnZsP1BHJu"
+# Diese Status nicht überschreiben beim Poll
+STATUS_BLOCKLIST_SKIP_A = "stat_SvQzNyUj9qbAMJ6ExT7ozs3BuAuwR23MrZuXn3fSa7c"
+STATUS_BLOCKLIST_SKIP_B = "stat_VjuA7jxm9cGs8mnoPOTuureDeRZ44zR7euPESESIpE3"
+
+# Close-Notiz #blacklist → Status
+STATUS_BLOCKLIST_NOTE = "stat_hSMc8U5xOkRhySZp70KsdyW5oEIhsOx2EYegzKmDC2L"
+
+CUSTOM_FIELD_CAMPAIGN = "cf_Td6k6HDg3iX7mZciLKqNhHApBx4E0pZBmrID4RNO0oJ"
+TASK_ASSIGNEE_POLL = "user_it4l0u9EitiRXoFvXg545Sjpq4M4pCImgS4iFlwAUrS"
+
+# Cron alle 6 Stunden; läuft nur wenn BLOCKLIST_CRON=on
+[triggers]
+crons = ["0 */6 * * *"]
